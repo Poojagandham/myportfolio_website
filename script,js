@@ -1,0 +1,19 @@
+
+const typingTarget = document.getElementById('typing');
+const roles = ["Full Stack Developer", "AI Enthusiast", "Java & Web Developer"];
+let index = 0, charIndex = 0, deleting = false;
+
+function type() {
+  let role = roles[index];
+  if (deleting) {
+    typingTarget.textContent = role.substring(0, charIndex--);
+    if (charIndex < 0) { deleting = false; index = (index+1) % roles.length; }
+  } else {
+    typingTarget.textContent = role.substring(0, charIndex++);
+    if (charIndex > role.length) { deleting = true; setTimeout(type, 1000); return; }
+  }
+  setTimeout(type, deleting ? 60 : 120);
+}
+type();
+
+document.getElementById("year").textContent = new Date().getFullYear();
